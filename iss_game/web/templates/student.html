@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISS Race</title>
+<link rel="stylesheet" href="/static/css/common.css">
+<link rel="stylesheet" href="/static/css/student.css">
+</head><body>
+<div id="join" class="card">
+  <h1>🚀 ISS RACE</h1>
+  <p class="muted">Build the International Space Station before the other teams.</p>
+  <label for="jname">Your name</label><input id="jname" maxlength="24" autocomplete="off">
+  <label for="jteam">Team name</label><input id="jteam" maxlength="24" autocomplete="off">
+  <div id="teamlist"></div>
+  <div id="codewrap" class="hidden"><label for="jcode">Class code</label><input id="jcode" maxlength="40" autocomplete="off"></div>
+  <p class="muted">Type a new team name to create a team, or click an existing team to join it.
+     Next you'll pick a role: CEO, Factory Lead, Chief Engineer or Finance Director. Teams have 2 to 6 players.</p>
+  <button class="primary" id="joinbtn">Join Game</button>
+  <div id="joinerr"></div>
+</div>
+
+<div id="game" class="hidden">
+  <header>
+    <h1 id="year">Lobby</h1>
+    <span class="pill hidden" id="lastyear" role="status"></span>
+    <span class="pill" id="credits">Credits: 0</span>
+    <span class="pill" id="launches">Launches: 0</span>
+    <span id="dice" class="muted"></span>
+    <span class="spacer"></span>
+    <button id="ceoalert" class="hidden">🏛️ Boardroom decision needed</button>
+    <span id="timer"></span>
+    <span id="endwrap"><button class="go" id="endyear" aria-describedby="endtip" disabled>Done</button><div id="endtip" role="tooltip"></div></span>
+  </header>
+  <div id="debug" class="hidden"><span id="viewing"></span> <button class="primary" id="nextview">Next player</button>
+    <span class="spacer"></span> <button class="small" data-cmd="credits">+10 credits</button>
+    <button class="small" data-cmd="launch">+1 launch</button> <button class="small" data-cmd="years">Skip 5 years</button>
+    <button class="small" data-cmd="card">Deal boardroom card</button> <button class="small" data-cmd="new">New game</button></div>
+  <div id="news" class="hidden"><div id="event"></div><figure id="iss" role="img"></figure>
+    <section id="launched"><h3>🌍 Modules launched, all teams</h3><ol></ol></section></div>
+  <div id="station"></div>
+  <div id="waiting" class="hidden" role="status"></div>
+  <div id="members"></div>
+  <div id="roles"></div>
+  <div id="factory" class="card hidden">
+    <h3>🏭 Factory Floor <span id="floorinfo"></span></h3>
+    <div id="flooridle"></div>
+    <div id="floor">
+      <svg id="bench" aria-label="Blueprint and parts bin"></svg>
+      <p class="ask" id="floorask">All parts are in. Do you accept the hidden risk?</p>
+      <div class="floorbar"><button id="ship"></button><button id="restart"></button>
+        <button id="putaway">Put away</button><span class="muted" id="floorhint">Line each part up exactly before you let go: even 1 pixel off adds risk, and the only fix is to start over.</span></div>
+    </div>
+  </div>
+  <div class="card role hidden" id="review"><h3>✍️ Chief Engineer: the CEO needs your signature</h3><div id="reviewin"></div></div>
+  <div class="card role hidden" id="engineer"><h3>🔧 Chief Engineer</h3><div id="engineerin"></div></div>
+  <div class="card role hidden" id="finance"><h3>💳 Finance Director</h3><div id="financein"></div></div>
+  <div class="card role hidden" id="board"><h3>🏛️ CEO: Boardroom</h3><div id="boardin"></div></div>
+  <div class="grid3" id="grid">
+    <div class="card"><h3>Modules: launch in this order (point at one to see its parts)</h3>
+      <div class="scroll" style="max-height:400px"><table id="mods"></table></div></div>
+    <div class="card" id="yard"><h3>Parts Yard <span class="muted" style="font-weight:400">· buy quantity
+      <input id="qty" type="number" min="1" max="10" value="1" style="width:56px;padding:2px 4px"></span></h3>
+      <div class="scroll" style="max-height:440px"><table id="parts"></table></div>
+      <div class="muted" style="font-size:12px;margin-top:4px">“Need” = parts still needed for modules not yet
+        assembled. Gray parts aren't available yet.</div></div>
+    <div class="card" id="standings"><h3>🏅 Role Standings (live)</h3><div id="quads"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="tabs" id="tabs">
+        <button data-t="log" class="on">Team Log</button><button data-t="chat">Team Chat</button>
+        <button data-t="news">Mission News (all teams)</button><button data-t="years">Year Table (lab worksheet)</button>
+      </div>
+      <div id="t-log" class="feed"></div>
+      <div id="t-chat" class="hidden"><div id="chatfeed" class="feed" style="height:152px"></div>
+        <div id="chatrow"><input id="chatin" maxlength="300" placeholder="Message your team…"><button id="chatbtn">Send</button></div></div>
+      <div id="t-news" class="feed hidden"></div>
+      <div id="t-years" class="scroll hidden" style="height:190px"><table id="years"></table></div>
+    </div>
+  </div>
+  <footer id="foot"><a id="dl" href="#">Download team report</a></footer>
+</div>
+
+<div id="final" class="modal hidden"><div class="box">
+  <h2>🏆 Final Results</h2>
+  <pre id="finaltext"></pre>
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <a id="dl2" href="#"><button class="primary">Download Team Report</button></a>
+    <button id="finalclose">Close</button></div>
+</div></div>
+<div id="liftoff" class="hidden" role="status"><button id="liftoffclose" aria-label="Close">✕</button><div id="liftofftext"></div></div>
+<div id="peek" class="hidden"></div>
+<div id="status" class="hidden"></div>
+
+<script id="page-data" type="application/json">/*DATA*/</script>
+<script type="module" src="/static/js/student/main.js"></script>
+</body></html>

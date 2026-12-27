@@ -1,0 +1,53 @@
+:root{--bg:#eef2f7;--card:#fff;--ink:#17212b;--muted:#5f6b7a;--line:#dbe2ea;--blue:#1565c0;--green:#2e7d32;
+--amber:#f9a825;--red:#c62828;--purple:#6a1b9a;--pale:#f6f8fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{margin:0}
+button{font:inherit;border:1px solid #b7c3d0;background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover:not(:disabled){background:#eaf2fb}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+button.primary:hover:not(:disabled){background:#0d4f9c}
+button.go{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+button.go:hover:not(:disabled){background:#1f5d23}
+button.small{padding:2px 8px;font-size:12px}
+input{font:inherit;padding:6px 8px;border:1px solid #b7c3d0;border-radius:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.card h3{font-size:14px;margin-bottom:6px;color:#33424f}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{position:sticky;top:0;background:var(--pale);text-align:left;font-weight:600;border-bottom:1px solid var(--line);
+padding:4px 6px;white-space:nowrap}
+td{border-bottom:1px solid #eef1f5;padding:3px 6px;vertical-align:middle}
+td.c,th.c{text-align:center}
+.scroll{overflow:auto}
+.muted{color:var(--muted)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:6px;flex-wrap:wrap}
+.tabs button{border:none;border-bottom:3px solid transparent;border-radius:0;background:none;padding:6px 10px}
+.tabs button.on{border-bottom-color:var(--blue);color:var(--blue);font-weight:600}
+.feed{font:12.5px/1.45 ui-monospace,Consolas,Menlo,monospace;white-space:pre-wrap;overflow:auto;height:190px;
+background:var(--pale);border-radius:6px;padding:6px 8px}
+.modal{position:fixed;inset:0;background:rgba(10,20,30,.55);display:flex;align-items:center;justify-content:center;
+z-index:50;padding:20px}
+.modal .box{background:#fff;border-radius:12px;max-width:1100px;width:100%;max-height:92vh;display:flex;
+flex-direction:column;padding:14px}
+.modal pre{overflow:auto;flex:1;background:var(--pale);padding:10px;border-radius:8px;font-size:12px}
+.hidden{display:none!important}
+.ask{font-size:16px;font-weight:700;margin:10px 0 6px!important}
+.asks{display:grid;grid-template-columns:1fr 1.9fr .65fr;gap:18px}
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.choice{flex:1 1 150px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:12px;border:2px solid #b7c3d0;
+border-radius:12px;background:#fff;cursor:pointer}
+.choice b{font-size:15px} .choice span{font-size:12.5px;color:var(--muted)} .choice .ic{font-size:30px;line-height:1.1}
+.choice:hover:not(:disabled){border-color:var(--blue);background:#f3f8fd}
+.choice:focus-visible{outline:3px solid #90caf9}
+.choice.on,.choice:has(input:checked){border-color:var(--blue);background:#e3f0fd;box-shadow:0 0 0 3px rgba(21,101,192,.25)}
+.choice.on b::after{content:" ✓";color:var(--blue)}
+.choice.good{color:var(--ink);border-color:var(--green);background:#f1f8f1} .choice.warn{border-color:#e65100}
+.choice.warn.on{background:#fff3e0;box-shadow:0 0 0 3px rgba(230,81,0,.25)} .choice.warn.on b::after{color:#e65100}
+.event{display:flex;align-items:center;gap:14px;margin:10px 0;padding:12px 18px;border-radius:12px;color:#fff;background:#37474f;animation:drop .5s}
+.event .ic{font-size:40px;line-height:1} .event small{display:block;text-transform:uppercase;letter-spacing:.6px;font-weight:700;opacity:.9}
+.event b{display:block;font-size:21px} .event.good{color:#fff;background:#1b6e2a} .event.bad{color:#fff;background:#b3261e}
+@keyframes drop{from{transform:translateY(-14px) scale(.98);opacity:0}}
+@media (max-width:1000px){.asks{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.event{animation:none}}

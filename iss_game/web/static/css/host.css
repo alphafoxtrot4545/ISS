@@ -1,0 +1,22 @@
+#wrap{padding:12px;max-width:1500px;margin:0 auto}
+#joinbox{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#0d47a1;color:#fff;border-radius:12px;padding:14px 18px}
+#joinbox .big{font-size:34px;font-weight:800;letter-spacing:.5px;user-select:all}
+#joinbox button{background:#fff;color:#0d47a1;font-weight:700}
+#phase{font-size:22px;font-weight:800;margin-left:auto}
+#controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+#controls input{width:80px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+#teams td,#teams th{font-size:13px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:12px}
+.rolepick{display:grid;grid-template-columns:auto 1fr;gap:2px 6px;align-items:center;font-size:12px}
+.rolepick select{font:inherit;max-width:130px}
+.small-team td{background:#ffebee}
+.done td{background:#e8f5e9}
+.off{color:#9aa4ae;font-style:italic}
+.feed{height:420px}
+#reportbox{margin-top:12px}
+#reportbox pre{max-height:520px;overflow:auto;background:var(--pale);padding:10px;border-radius:8px;font-size:12px}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}}
+#status{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 16px;border-radius:8px;
+background:#263238;color:#fff;z-index:40}
+#status.err{background:#c62828}

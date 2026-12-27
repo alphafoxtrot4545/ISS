@@ -1,0 +1,68 @@
+"""Station parts and modules (from the ISS Construction Lab handout)."""
+
+# Part Information: part# -> (color, qty in bag, description, cost per unit, year available)
+# (Part 4b has no separate row in the handout; it shares Hab. Assembly D's cost/year.)
+PARTS = {
+    "1": ("Black", 4, "Hab. Assembly A", 2, 1),
+    "2": ("Black", 3, "Hab. Assembly B", 1, 1),
+    "3": ("Black", 4, "Hab. Assembly C", 2, 1),
+    "4a": ("Yellow", 2, "Hab. Assembly D", 2, 1),
+    "4b": ("Black", 2, "Hab. Assembly D", 2, 1),
+    "5": ("Black", 2, "Truss Connector", 1, 3),
+    "6": ("Black", 2, "Truss 16", 4, 2),
+    "7": ("Black", 1, "Truss 10", 3, 2),
+    "8": ("Black", 2, "Hab. Assembly E", 3, 2),
+    "9": ("Black", 4, "Pressure Housing", 2, 1),
+    "10": ("Green", 2, "Solar Panel 16", 3, 2),
+    "11": ("Gray", 2, "Solar Panel 10", 2, 5),
+    "12": ("Gray", 4, "Solar Panel 8", 2, 4),
+    "13": ("Black", 4, "Hab. Assembly F", 3, 5),
+    "14": ("Gray", 2, "Solar Panel 6", 1, 3),
+    "15": ("Gray", 2, "Solar Panel 4", 1, 3),
+    "16": ("Blue", 1, "Docking Ring A", 2, 3),
+    "17": ("Blue", 2, "Support Panel A", 1, 6),
+    "18": ("White", 1, "Docking Ring B", 2, 6),
+    "19": ("Gray", 1, "Comm. Pole A", 1, 2),
+    "20": ("Black", 2, "Equipment Pole B", 1, 5),
+    "21": ("Gray", 1, "Dock Support A", 1, 1),
+    "22": ("Gray", 1, "Comm. Pole C", 2, 3),
+    "23": ("Gray", 1, "Dock Support B", 3, 5),
+    "24": ("Blue/Gray", 1, "Comm. Support", 3, 4),
+    "25": ("White", 1, "Comm. Dish", 3, 4),
+    "26": ("Gray", 2, "Support Panel B", 1, 1),
+    "27": ("Green", 1, "Equipment Mount", 1, 3),
+    "28": ("Gray", 3, "Support Panel C", 1, 1),
+    "29": ("Gray", 2, "Truss Support", 4, 5),
+    "30": ("Yellow", 2, "Support Panel D", 2, 2),
+    "31": ("Green", 1, "Dock Support C", 1, 3),
+    "32": ("Gray", 2, "Support Panel E", 3, 5),
+    "33": ("Gray", 2, "Equipment Support", 2, 4),
+}
+PART_ORDER = sorted(PARTS, key=lambda p: (int("".join(c for c in p if c.isdigit())), p))
+
+# Module Information, listed in LAUNCH ORDER (stage 1..16)
+MODULES = [
+    {"name": "C&C Module", "short": "C&C", "cost": 1, "parts": {"9": 2}},
+    {"name": "Hab. Module 1", "short": "Hab 1", "cost": 2,
+     "parts": {"1": 1, "2": 1, "5": 1, "26": 2, "28": 1, "29": 1}},
+    {"name": "Hab. Module 2", "short": "Hab 2", "cost": 2,
+     "parts": {"1": 2, "2": 1, "5": 1, "29": 1, "31": 1, "32": 2}},
+    {"name": "Truss 10", "short": "Truss 10", "cost": 2, "parts": {"7": 1}},
+    {"name": "Solar Array 1", "short": "Solar 1", "cost": 2, "parts": {"10": 2, "28": 1}},
+    {"name": "Docking Module", "short": "Docking", "cost": 3,
+     "parts": {"1": 1, "8": 1, "9": 1, "18": 1, "21": 1, "23": 1}},
+    {"name": "Truss C16", "short": "Truss C16", "cost": 3, "parts": {"6": 1}},
+    {"name": "Communications Array", "short": "Comm", "cost": 3,
+     "parts": {"9": 1, "19": 1, "20": 1, "22": 1, "24": 1, "25": 1, "33": 1}},
+    {"name": "Truss S16", "short": "Truss S16", "cost": 3, "parts": {"6": 1}},
+    {"name": "Solar Array 2", "short": "Solar 2", "cost": 2, "parts": {"12": 2, "14": 2}},
+    {"name": "Solar Array 3", "short": "Solar 3", "cost": 1, "parts": {"11": 2}},
+    {"name": "Hab. Module 3", "short": "Hab 3", "cost": 3,
+     "parts": {"3": 4, "4a": 2, "4b": 2, "16": 1, "17": 2, "30": 2}},
+    {"name": "Solar Array 4", "short": "Solar 4", "cost": 1, "parts": {"12": 2}},
+    {"name": "Solar Array 5", "short": "Solar 5", "cost": 1, "parts": {"14": 2}},
+    {"name": "Science Module", "short": "Science", "cost": 2,
+     "parts": {"2": 1, "8": 1, "13": 1, "20": 1, "27": 1, "28": 1, "33": 1}},
+    {"name": "Solar Array 6", "short": "Solar 6", "cost": 1, "parts": {"15": 2}},
+]
+NUM_STAGES = len(MODULES)

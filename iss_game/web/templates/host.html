@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISS Race - Instructor</title>
+<link rel="stylesheet" href="/static/css/common.css">
+<link rel="stylesheet" href="/static/css/host.css">
+</head><body>
+<div id="wrap">
+<div id="joinbox">
+  <div>Students open this address in any web browser:<div class="big" id="url"></div></div>
+  <button id="copy">Copy</button>
+  <div id="codebox" class="hidden">Class code:<div class="big" id="code"></div></div>
+  <div id="phase">LOBBY</div>
+</div>
+<div id="event" class="hidden"></div>
+<div id="controls">
+  <label>Year timer (sec, 0 = the year ends when every player is done) <input id="timer" type="number" min="0" max="3600" step="15"></label>
+  <label>Max years <input id="maxy" type="number" min="1" max="500"></label>
+  <label>Years left once a team finishes (0 = play on) <input id="after" type="number" min="0" max="500"></label>
+  <button id="apply">Apply Settings</button>
+  <button class="go" id="start">▶ START GAME</button>
+  <button id="force">Force End Year</button>
+  <button id="end">End Game &amp; Show Results</button>
+  <a id="dl" href="#"><button>Download Results</button></a>
+  <button id="newgame">New Game (reset)</button>
+  <span id="counts" class="muted"></span>
+</div>
+<div class="grid">
+  <div class="card"><h3>Teams (instructor view, includes hidden data) · use the Roles column to change who plays what</h3>
+    <div class="scroll" style="max-height:470px"><table id="teams"></table></div>
+    <div class="muted" style="margin-top:6px">Red rows: fewer than <span id="minteam"></span> players. Gray italic names are offline.
+      Exposure = scandal chance per year (%). Defect = added launch-failure risk (%). Hidden = worst undisclosed factory risk (%).</div></div>
+  <div class="card">
+    <div class="tabs" id="tabs"><button data-t="news" class="on">Mission News</button><button data-t="ilog">Boardroom Decisions &amp; Scandals</button></div>
+    <div id="t-news" class="feed"></div><div id="t-ilog" class="feed hidden"></div></div>
+</div>
+<div id="standings" class="grid4"></div>
+<div id="reportbox" class="card hidden"><h3 id="reporttitle">Final Results (also saved as a text file in the folder where you ran the game)</h3><pre id="report"></pre></div>
+</div>
+<div id="status" class="hidden"></div>
+
+<script id="page-data" type="application/json">/*DATA*/</script>
+<script type="module" src="/static/js/host/main.js"></script>
+</body></html>
